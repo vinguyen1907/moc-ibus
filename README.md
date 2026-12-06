@@ -18,7 +18,7 @@ Bộ gõ tiếng Việt cho Ubuntu/GNOME (IBus), cách gõ giống macOS và Uni
 Cách 1, dùng gói `.deb`:
 
 ```bash
-sudo apt install ./dist/ibus-moc_0.1.0_all.deb
+sudo apt install ./dist/ibus-moc_0.1.1_all.deb
 ```
 
 ```bash

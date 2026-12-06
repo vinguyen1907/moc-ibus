@@ -3,7 +3,7 @@
   <name>org.freedesktop.IBus.Moc</name>
   <description>Mộc - bộ gõ tiếng Việt</description>
   <exec>/usr/share/ibus-moc/ibus-engine-moc --ibus</exec>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <author>Mộc</author>
   <license>MIT</license>
   <homepage></homepage>

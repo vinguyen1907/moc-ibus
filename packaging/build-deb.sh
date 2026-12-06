@@ -2,7 +2,7 @@
 # Tạo gói .deb: bash packaging/build-deb.sh  ->  dist/ibus-moc_<ver>_all.deb
 set -e
 cd "$(dirname "$0")/.."
-VER=0.1.0
+VER=0.1.1
 B=$(mktemp -d)
 install -d "$B/DEBIAN" "$B/usr/share/ibus-moc/moc" "$B/usr/share/ibus-moc/icons" \
            "$B/usr/share/ibus/component" "$B/usr/share/applications"

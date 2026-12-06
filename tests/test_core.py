@@ -46,6 +46,7 @@ TELEX = {
     'duongw': 'dương', 'nguoiwf': 'người', 'nguoifw': 'người',
     'duwcjd': 'đực', 'hocj': 'học', 'hojc': 'học',
     # huỷ dấu
+    'pussh': 'push', 'Pussh': 'Push', 'pussh!': 'push!',
     'vietss': 'viets', 'mass': 'mas', 'ass': 'as', 'aaa': 'aa', 'ddd': 'dd', 'cass': 'cas', 'aww': 'aw',
     # đổi dấu
     'asf': 'à', 'asz': 'a', 'tooi': 'tôi', 'tooisf': 'tồi',
@@ -65,7 +66,7 @@ TELEX = {
 VNI = {
     'vie65t': 'việt', 'Vie65t Nam': 'Việt Nam', 'tie61ng': 'tiếng',
     'd9i': 'đi', 'd9uo75c': 'được', 'nguoi72': 'người', 'truong72': 'trường',
-    'thuo73': 'thuở', 'qua1': 'quá', 'hoa2': 'hòa', 'hoa82c5': 'hoặc',
+    'thuo73': 'thuở', 'qua1': 'quá', 'hoa2': 'hòa', 'hoa8c5': 'hoặc',
     'a11': 'a1', 'nam 2026': 'nam 2026', 'tieng61': 'tiếng',
 }
 

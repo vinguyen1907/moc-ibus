@@ -209,7 +209,10 @@ class Word:
         self.tone = 0
         self.keys = []      # phím đã gõ
         self.literal = []   # phím đã gõ, gộp các cặp huỷ dấu liền nhau ("ss" -> "s")
-        self.undo_last = False  # phím cuối cùng là phím huỷ dấu
+        # Chế độ chữ thường: khi từ đã trở thành không phải tiếng Việt, chốt
+        # dạng chữ lúc đó và các phím sau được thêm nguyên văn.
+        self.raw_mode = False
+        self.raw_text = []
 
     def __bool__(self):
         return bool(self.letters)
@@ -239,9 +242,9 @@ class Word:
         _, vs, ve = split_syllable(s)
         return vs, ve
 
-    def _valid_now(self):
+    def _valid_now(self, ignore_tone=False):
         ls = self._norm_letters()
-        return is_valid(self._lower_str(ls), self.tone)
+        return is_valid(self._lower_str(ls), 0 if ignore_tone else self.tone)
 
     def _has_vowel(self):
         return any(l.char() in VOWELS for l in self.letters)
@@ -258,10 +261,8 @@ class Word:
         return ''.join(c.upper() if l.upper else c for c, l in zip(out, ls))
 
     def text(self):
-        if self.opts.spell_check and not self._valid_now():
-            # vừa huỷ dấu ("vietss" -> "viets") thì dùng dạng đã gộp,
-            # còn lại trả đúng phím đã gõ ("expression")
-            return ''.join(self.literal if self.undo_last else self.keys)
+        if self.raw_mode:
+            return ''.join(self.raw_text)
         return self.composed()
 
     def raw(self):
@@ -273,6 +274,14 @@ class Word:
         phím không thuộc về từ này (chỉ xảy ra với chữ số VNI không áp dụng)."""
         k = ch.lower()
         prev = self.keys[-1].lower() if self.keys else None
+        if self.raw_mode:
+            if not ch.isalpha():
+                return False
+            self.keys.append(ch)
+            self.literal.append(ch)
+            self.raw_text.append(ch)
+            self._append(ch)
+            return True
         if self.opts.input_method == 'vni':
             res = self._vni(k)
             if res is None and not ch.isalpha():
@@ -281,7 +290,6 @@ class Word:
             res = self._telex(k, ch)
         self.keys.append(ch)
         self.literal.append(ch)
-        self.undo_last = res in ('undo', 'undo_replaced')
         if res == 'undo':
             if prev == k and len(self.literal) >= 2:
                 del self.literal[-2]
@@ -291,6 +299,11 @@ class Word:
                 del self.literal[-2]
         elif res is None:
             self._append(ch)
+        if self.opts.spell_check and not self._valid_now():
+            # "expression": hỏng từ "exp" -> giữ nguyên các phím đã gõ
+            # "pussh": "ss" đã gộp thành "s" trước khi hỏng -> "push"
+            self.raw_mode = True
+            self.raw_text = list(self.literal)
         return True
 
     def _append(self, ch):
@@ -432,7 +445,7 @@ class Word:
         w = Word.from_text(t, self.opts)
         self.letters, self.tone = w.letters, w.tone
         self.keys, self.literal = w.keys, w.literal
-        self.undo_last = False
+        self.raw_mode, self.raw_text = w.raw_mode, w.raw_text
 
     @staticmethod
     def from_text(text, opts=None):
@@ -465,6 +478,8 @@ class Word:
             w.tone = 0
             w.keys = list(text)
             w.literal = list(text)
+            w.raw_mode = True
+            w.raw_text = list(text)
         return w
 
 
