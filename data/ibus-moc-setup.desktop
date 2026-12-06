@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cài đặt bộ gõ Mộc
+Comment=Cấu hình bộ gõ tiếng Việt Mộc và quản lý gõ tắt
+Exec=/usr/share/ibus-moc/moc-setup
+Icon=/usr/share/ibus-moc/icons/moc.svg
+Categories=Settings;
+Terminal=false
