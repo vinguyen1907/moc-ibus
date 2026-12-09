@@ -41,6 +41,10 @@ TELEX = {
     'thuee': 'thuê', 'aw': 'ă', 'w': 'ư', 'tw': 'tư', 'nhw': 'như',
     'wf': 'ừ', 'ww': 'w', 'DDaay': 'Đây', 'VIEEJT': 'VIỆT', 'TRUWOWNGF': 'TRƯỜNG',
     'mootj': 'một', 'hai': 'hai', 'baon': 'baon',
+    # vần iêu, quy + phụ âm cuối
+    'nhieeuf': 'nhiều', 'nhieufe': 'nhiều', 'hieeur': 'hiểu', 'ddieeuf': 'điều',
+    'kieeur': 'kiểu', 'chieeuf': 'chiều', 'tieeu': 'tiêu', 'lieeuj': 'liệu',
+    'thieeus': 'thiếu', 'quynhf': 'quỳnh', 'quyts': 'quýt', 'huynhf': 'huỳnh',
     # gõ dấu tự do
     'tieesng': 'tiếng', 'tiengse': 'tiếng', 'tienges': 'tiếng', 'vietje': 'việt',
     'duongw': 'dương', 'nguoiwf': 'người', 'nguoifw': 'người',
@@ -66,7 +70,7 @@ TELEX = {
 VNI = {
     'vie65t': 'việt', 'Vie65t Nam': 'Việt Nam', 'tie61ng': 'tiếng',
     'd9i': 'đi', 'd9uo75c': 'được', 'nguoi72': 'người', 'truong72': 'trường',
-    'thuo73': 'thuở', 'qua1': 'quá', 'hoa2': 'hòa', 'hoa8c5': 'hoặc',
+    'thuo73': 'thuở', 'nhie6u2': 'nhiều', 'hie6u3': 'hiểu', 'quynh2': 'quỳnh', 'qua1': 'quá', 'hoa2': 'hòa', 'hoa8c5': 'hoặc',
     'a11': 'a1', 'nam 2026': 'nam 2026', 'tieng61': 'tiếng',
 }
 

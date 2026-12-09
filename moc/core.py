@@ -53,9 +53,11 @@ STOP_FINALS = {'c', 'ch', 'p', 't'}
 # Cụm nguyên âm hợp lệ -> có được phép đi kèm phụ âm cuối hay không
 VALID_CLUSTERS = {
     'a': True, 'ă': True, 'â': True, 'e': True, 'ê': True, 'i': True,
-    'o': True, 'ô': True, 'ơ': True, 'u': True, 'ư': True, 'y': False,
+    'o': True, 'ô': True, 'ơ': True, 'u': True, 'ư': True,
+    'y': True,   # quýt, quỳnh
     'ai': False, 'ao': False, 'au': False, 'ay': False, 'âu': False,
     'ây': False, 'eo': False, 'êu': False, 'ia': False, 'iê': True,
+    'iêu': False,  # nhiều, hiểu, điều
     'iu': False, 'oa': True, 'oă': True, 'oe': True, 'oi': False,
     'ôi': False, 'ơi': False, 'oo': True, 'ôô': True, 'ua': False,
     'uâ': True, 'uê': True, 'ui': False, 'uô': True, 'uơ': False,
